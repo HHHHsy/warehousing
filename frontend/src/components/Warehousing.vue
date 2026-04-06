@@ -5,6 +5,8 @@
 </template>
 
 <style scoped lang="scss">
+@use "sass:color"; // 引入 SASS 官方内置的 color 模块
+
 .warehousing {
     height: 100vh;
     background-color: aqua;
@@ -16,7 +18,8 @@
         
         &:hover {
             cursor: pointer;
-            color: darken(#f6f2f2, 20%); // SCSS 内置颜色函数
+            // 使用新版的官方内置模块语法代替过时的 darken 函数
+            color: color.adjust(#f6f2f2, $lightness: -20%); 
         }
     }
 }

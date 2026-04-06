@@ -71,7 +71,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Login } from '../../wailsjs/go/main/App';
+import { LoginModel } from '../../wailsjs/go/users/UsersApp';
 import router from '../router';
 
 const form = ref({
@@ -107,7 +107,7 @@ async function handleLogin() {
     loading.value = true
 
     try{
-        const res = await Login({
+        const res = await LoginModel({
             username: form.value.userName,
             password: form.value.password,
         })
@@ -116,7 +116,8 @@ async function handleLogin() {
             form.value.userName = ''
             form.value.password = ''
             setTimeout(() => {
-                router.push('/warehousing')
+                // 使用 replace 替换 push，防止用户通过后退键返回登录页
+                router.replace('/warehousing')
             },1000)
         } else {
             showToast(res.message, 'error')
